@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Kontrakten Er Underskrevet{% endblock %}
+
+{% block content %}
+  <section class="card signed-card">
+    <p class="kicker">Kontrakten er gældende</p>
+    <h1>Marhus kontrakt er underskrevet 💌</h1>
+    <p>
+      Underskrevet af <strong>{{ name.replace('Freja', 'Freha').replace('freja', 'freha') }}</strong>
+      <br />
+      Tidspunkt: {{ signed_at }}
+    </p>
+
+    <div class="seal-wrap" aria-hidden="true">
+      <span class="seal">Accepteret</span>
+    </div>
+
+    <p class="lead">
+      Vi skal lige forbi et sted. Scan QR-koden tak :)
+    </p>
+
+    <figure class="qr-block">
+      <img src="data:image/png;base64,{{ qr_data }}" alt="QR-kode til destinationen" />
+      <figcaption>
+        Hvis kamera ikke virker, kan linket bruges direkte:
+        <a href="{{ location_url }}" target="_blank" rel="noopener noreferrer">Åbn lokationen</a>
+      </figcaption>
+    </figure>
+  </section>
+{% endblock %}

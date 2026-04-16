@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}gang{% endblock %}
+
+{% block content %}
+  <section class="card hero-card">
+    <div class="floating-hearts" aria-hidden="true">
+      <span>❤</span>
+      <span>❤</span>
+      <span>❤</span>
+      <span>❤</span>
+    </div>
+
+    <p class="kicker">VIGTIGT spørgskema</p>
+    <h1>Freja, jeg har et par spørgsmål</h1>
+    <p class="lead">
+      Vi skal altså lige have afklaret de store uenigheder her.
+      Svar ærligt... men helst rigtigt.
+    </p>
+  </section>
+
+  <section id="introSection" class="card intro-card" aria-live="polite">
+    <p class="kicker">Før vi starter</p>
+    <h2>Læs lige de her først</h2>
+    <p id="introMessage" class="intro-message"></p>
+
+    <div class="intro-controls">
+      <p id="introProgress" class="intro-progress"></p>
+      <button id="introNextButton" class="intro-next-btn" type="button">Klik videre</button>
+    </div>
+  </section>
+
+  <section id="quizSection" class="card quiz-card hidden" aria-live="polite">
+    <div class="quiz-top-row">
+      <p id="progressText" class="progress-text">Spørgsmål 1 af 4</p>
+      <p class="progress-hearts">❤ ❤ ❤ ❤</p>
+    </div>
+
+    <article id="questionCard" class="question-card">
+      <h2 id="questionText"></h2>
+      <figure id="questionImageWrap" class="question-image-wrap hidden">
+        <img id="questionImage" class="question-image" alt="" />
+      </figure>
+      <div id="optionsWrap" class="option-grid"></div>
+      <p id="commentMessage" class="comment-message">Vælg et svar for at fortsætte.</p>
+    </article>
+  </section>
+
+  <section id="contractSection" class="card contract-card hidden" aria-live="polite">
+    <p class="kicker">Endelig godkendelse</p>
+    <h2>Galla-kontrakt (dette er ikke en invitation)</h2>
+    <p>
+      Ved underskrift bekræfter du, at du er enig i alle nedenstående emner. De er afklaret med guderne som vidne. 
+      Du skriver under på at du har lyst til at være min galla partner. (dette er stadig ikke en invitation)
+      Du skriver under på at vi møder op, som dem der danser bedst les lancier og med flotte outfits.
+    </p>
+
+    <div class="contract-lines">
+      <p>1. Den gule Porsche var flot.</p>
+      <p>2. Marcus hindbærsnitte var den flotteste.</p>
+      <p>3. Freja vil oftere bage kage til Marcus.</p>
+      <p>4. Freja er stærkest.</p>
+    </div>
+
+    <form id="signatureForm" class="signature-form" method="post" action="{{ url_for('sign') }}">
+      <label for="nameInput">Skriv dit navn for at underskrive:</label>
+      <input
+        id="nameInput"
+        name="name"
+        type="text"
+        autocomplete="name"
+        placeholder="Dit navn"
+        required
+      />
+      <button type="submit">Underskriv kontrakten</button>
+    </form>
+    <p class="tiny-note">Underskrift kan kun ske én gang.</p>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script id="introCommentsData" type="application/json">{{ intro_comments | tojson }}</script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+{% endblock %}

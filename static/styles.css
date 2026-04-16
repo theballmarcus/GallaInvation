@@ -1,0 +1,487 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap");
+
+:root {
+  --bg-rose: #fff6f4;
+  --rose: #d94f70;
+  --rose-deep: #a82c4f;
+  --wine: #5a2232;
+  --gold: #f5c56b;
+  --ink: #2d1e24;
+  --card: rgba(255, 255, 255, 0.72);
+  --shadow: 0 25px 60px rgba(135, 48, 74, 0.23);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Nunito", sans-serif;
+  background:
+    radial-gradient(circle at 14% 18%, #ffdfe4 0%, transparent 42%),
+    radial-gradient(circle at 80% 14%, #ffeccb 0%, transparent 32%),
+    radial-gradient(circle at 88% 86%, #ffd8de 0%, transparent 40%),
+    linear-gradient(135deg, #fffaf6 0%, #ffeef0 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.ambient-glow {
+  position: fixed;
+  top: -120px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-glow-left {
+  left: -120px;
+  background: #fcb7bf;
+}
+
+.ambient-glow-right {
+  right: -120px;
+  background: #ffd180;
+}
+
+.page-shell {
+  width: min(920px, 92vw);
+  margin: 0 auto;
+  padding: 2.5rem 0 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.flash-wrap {
+  margin-bottom: 1rem;
+}
+
+.flash-message {
+  margin: 0;
+  border-radius: 999px;
+  padding: 0.7rem 1.2rem;
+  background: #fff2cf;
+  border: 1px solid #efcf7f;
+  font-weight: 700;
+  color: #5f3d03;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  animation: rise-in 700ms ease both;
+}
+
+.hero-card {
+  padding: 2rem 2rem 2.2rem;
+  margin-bottom: 1.2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floating-hearts span {
+  position: absolute;
+  color: rgba(217, 79, 112, 0.24);
+  font-size: 1.6rem;
+  animation: bob 5s ease-in-out infinite;
+}
+
+.floating-hearts span:nth-child(1) {
+  top: 18%;
+  right: 12%;
+  animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+  top: 55%;
+  right: 26%;
+  animation-delay: 0.7s;
+}
+
+.floating-hearts span:nth-child(3) {
+  top: 26%;
+  right: 38%;
+  animation-delay: 1.3s;
+}
+
+.floating-hearts span:nth-child(4) {
+  top: 64%;
+  right: 7%;
+  animation-delay: 2s;
+}
+
+.kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--rose-deep);
+}
+
+h1,
+h2 {
+  margin: 0.35rem 0 0.8rem;
+  font-family: "Cormorant Garamond", serif;
+  line-height: 1.1;
+  color: #531d2d;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+}
+
+h2 {
+  font-size: clamp(1.65rem, 4vw, 2.4rem);
+}
+
+.lead {
+  margin: 0;
+  max-width: 55ch;
+  font-size: 1.05rem;
+}
+
+.quiz-card,
+.contract-card,
+.signed-card {
+  padding: 1.4rem 1.6rem 1.8rem;
+}
+
+.intro-card {
+  padding: 1.4rem 1.6rem 1.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.intro-message {
+  margin: 0.5rem 0 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: rgba(255, 248, 250, 0.86);
+  border: 1px solid #f3c6d1;
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+
+.intro-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.intro-progress {
+  margin: 0;
+  font-weight: 700;
+  color: #6e2c43;
+}
+
+.intro-next-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 0.88rem 1rem;
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.97rem;
+  cursor: pointer;
+  background: linear-gradient(130deg, #c53961 0%, #e7846e 100%);
+  box-shadow: 0 10px 24px rgba(197, 57, 97, 0.34);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.intro-next-btn:hover {
+  transform: translateY(-2px);
+}
+
+.quiz-top-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+
+.progress-text,
+.progress-hearts {
+  margin: 0;
+}
+
+.progress-text {
+  font-weight: 700;
+  color: #6e2c43;
+}
+
+.progress-hearts {
+  color: #cc4768;
+  letter-spacing: 0.16em;
+}
+
+.question-card {
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 20px;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.question-image-wrap {
+  margin: 0.5rem 0 0.25rem;
+}
+
+.question-image {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 26px rgba(83, 29, 45, 0.18);
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.option-btn,
+.signature-form button {
+  border: none;
+  border-radius: 14px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.option-btn {
+  padding: 0.95rem 0.8rem;
+  color: white;
+  background: linear-gradient(140deg, var(--rose) 0%, #d66a84 100%);
+  box-shadow: 0 10px 24px rgba(189, 62, 97, 0.35);
+}
+
+.option-btn:hover {
+  transform: translateY(-2px);
+}
+
+.option-btn:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.comment-message {
+  margin: 1rem 0 0;
+  border-radius: 14px;
+  padding: 0.85rem 0.95rem;
+  background: #fff7ef;
+  color: #6f3a21;
+  border: 1px solid #f6d7b2;
+  font-weight: 600;
+}
+
+.comment-right {
+  background: #f0ffef;
+  border-color: #bfe3b8;
+  color: #20543f;
+}
+
+.comment-wrong {
+  background: #fff1f1;
+  border-color: #f6b9bf;
+  color: #7a263a;
+}
+
+.contract-lines {
+  margin: 1rem 0 1.3rem;
+  padding: 1rem;
+  border-radius: 16px;
+  border: 1px dashed #df98a9;
+  background: rgba(255, 249, 250, 0.8);
+}
+
+.contract-lines p {
+  margin: 0.3rem 0;
+}
+
+.signature-form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.signature-form label {
+  font-weight: 700;
+}
+
+.signature-form input {
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid #e2b1bf;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.signature-form input:focus {
+  outline: 2px solid #e77f97;
+  outline-offset: 1px;
+}
+
+.signature-form button {
+  margin-top: 0.25rem;
+  padding: 0.95rem 1rem;
+  color: #fff;
+  background: linear-gradient(130deg, #c53961 0%, #e7846e 100%);
+  box-shadow: 0 10px 24px rgba(197, 57, 97, 0.34);
+}
+
+.signature-form button:hover {
+  transform: translateY(-2px);
+}
+
+.tiny-note {
+  margin: 0.8rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.76;
+}
+
+.signed-card {
+  text-align: center;
+}
+
+.seal-wrap {
+  margin: 1rem 0;
+}
+
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #5c1d32;
+  border: 3px solid #b73d62;
+  background: repeating-linear-gradient(
+    -30deg,
+    #ffe2e8 0,
+    #ffe2e8 9px,
+    #ffd0da 9px,
+    #ffd0da 18px
+  );
+  transform: rotate(-12deg);
+}
+
+.qr-block {
+  margin: 1.4rem auto 0;
+  width: min(320px, 100%);
+}
+
+.qr-block img {
+  width: 100%;
+  max-width: 240px;
+  border-radius: 14px;
+  border: 8px solid #fff;
+  box-shadow: 0 18px 30px rgba(85, 27, 43, 0.26);
+}
+
+.qr-block figcaption {
+  margin-top: 0.8rem;
+}
+
+.qr-block a {
+  color: #a22d4e;
+  font-weight: 700;
+}
+
+.hidden {
+  display: none;
+}
+
+.shake {
+  animation: quick-shake 420ms ease;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes quick-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@media (max-width: 720px) {
+  .page-shell {
+    padding-top: 1.4rem;
+  }
+
+  .hero-card,
+  .intro-card,
+  .quiz-card,
+  .contract-card,
+  .signed-card {
+    padding: 1.2rem;
+    border-radius: 20px;
+  }
+
+  .intro-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-hearts {
+    display: none;
+  }
+}
